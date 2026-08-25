@@ -45,9 +45,13 @@ class Clicker():
                 # Print message
                 print('Bumble images captured')
                 # Compute the position of the photo
-                yes_no_length = yes_position[0] - no_position[0]
-                photo_bottomright_postion = [int(round(no_position[0] + yes_no_length / 2)),
-                                             int(round(min(yes_position[1], no_position[1])))]
+                yes_x = (yes_position.left + yes_position.right) // 2
+                yes_y = (yes_position.top + yes_position.bottom) // 2
+                no_x = (no_position.left + no_position.right) // 2
+                no_y = (no_position.top + no_position.bottom) // 2
+                yes_no_length = yes_x - no_x
+                photo_bottomright_postion = [int(round(no_x + yes_no_length / 2)),
+                                             int(round(min(yes_y, no_y)))]
 
                 photo_position = {
                     'left': photo_bottomright_postion[0] - yes_no_length * 1.7,
@@ -59,8 +63,8 @@ class Clicker():
                 screenshot = pyautogui.screenshot()
                 screenshot = screenshot.crop(tuple(photo_position.values()))
 
-                self.yes_position = yes_position
-                self.no_position = no_position
+                self.yes_position = (yes_x, yes_y)
+                self.no_position = (no_x, no_y)
                 self.screenshot = screenshot
 
                 break
